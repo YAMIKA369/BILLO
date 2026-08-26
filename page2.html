@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Just Us ♡</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Patrick+Hand&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(circle at 10% 10%, #fff8fb 0 5%, transparent 25%),
+        radial-gradient(circle at 90% 85%, #eee7fa 0 5%, transparent 25%),
+        linear-gradient(135deg, #f7e8ee, #eee7f5);
+
+    color: #5b4657;
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+
+    overflow-x: hidden;
+}
+
+
+/* ================================
+   BACKGROUND DOODLES
+================================ */
+
+.doodle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+
+    color: rgba(151, 103, 135, 0.38);
+
+    font-family: "Patrick Hand", cursive;
+}
+
+.doodle1 {
+    top: 8%;
+    left: 6%;
+    font-size: 28px;
+}
+
+.doodle2 {
+    top: 17%;
+    right: 7%;
+    font-size: 23px;
+}
+
+.doodle3 {
+    bottom: 15%;
+    left: 7%;
+    font-size: 25px;
+}
+
+.doodle4 {
+    bottom: 8%;
+    right: 8%;
+    font-size: 30px;
+}
+
+
+/* ================================
+   MAIN PAGE
+================================ */
+
+.page {
+    position: relative;
+    z-index: 1;
+
+    width: min(900px, 92%);
+
+    margin: 45px auto;
+
+    padding: 55px 65px 60px;
+
+    background: rgba(255, 252, 250, 0.97);
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 25px 70px rgba(79, 48, 73, 0.18);
+
+    border: 1px solid rgba(177, 130, 158, 0.25);
+}
+
+
+/* ================================
+   HEADER
+================================ */
+
+.small-title {
+    text-align: center;
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 19px;
+
+    letter-spacing: 3px;
+
+    color: #a16f8e;
+}
+
+h1 {
+    margin: 8px 0 5px;
+
+    text-align: center;
+
+    font-size: clamp(50px, 8vw, 75px);
+
+    font-weight: 600;
+
+    color: #62485f;
+}
+
+.subtitle {
+    text-align: center;
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 20px;
+
+    color: #917187;
+}
+
+.header-line {
+    width: 70px;
+
+    height: 1px;
+
+    background: #c99db5;
+
+    margin: 28px auto 38px;
+}
+
+
+/* ================================
+   INTRO
+================================ */
+
+.intro {
+    max-width: 650px;
+
+    margin: auto;
+
+    text-align: center;
+
+    font-size: 22px;
+
+    line-height: 1.7;
+
+    color: #695364;
+}
+
+
+/* ================================
+   MEMORY AREA
+================================ */
+
+.memories {
+    margin-top: 55px;
+}
+
+
+/* Each memory is a clean section */
+
+.memory {
+    position: relative;
+
+    max-width: 650px;
+
+    margin: 0 auto 42px;
+
+    padding: 25px 30px;
+
+    border-radius: 18px;
+
+    background: #f9edf2;
+
+    box-shadow:
+        0 8px 20px rgba(83, 51, 76, 0.07);
+}
+
+
+/* Different positions/colors,
+   but NEVER overlapping */
+
+.memory:nth-child(2) {
+    margin-left: 7%;
+
+    background: #f0ebf7;
+}
+
+.memory:nth-child(3) {
+    margin-right: 7%;
+
+    background: #faf2dc;
+}
+
+.memory:nth-child(4) {
+    margin-left: 10%;
+
+    background: #edf3f2;
+}
+
+.memory:nth-child(5) {
+    margin-right: 5%;
+
+    background: #f7e8ee;
+}
+
+.memory:nth-child(6) {
+    margin-left: 5%;
+
+    background: #eee9f6;
+}
+
+.memory:nth-child(7) {
+    margin-right: 8%;
+
+    background: #f8efd9;
+}
+
+
+/* ================================
+   MEMORY HEADINGS
+================================ */
+
+.memory-title {
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 24px;
+
+    color: #815b73;
+
+    margin-bottom: 8px;
+}
+
+.memory-text {
+
+    font-size: 20px;
+
+    line-height: 1.65;
+
+    color: #5e4a59;
+}
+
+
+/* ================================
+   LITTLE DOODLE
+================================ */
+
+.doodle-between {
+
+    text-align: center;
+
+    margin: 15px 0 30px;
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 22px;
+
+    color: #bd829e;
+}
+
+
+/* ================================
+   CENTER QUOTE
+================================ */
+
+.big-quote {
+
+    margin: 55px auto;
+
+    max-width: 600px;
+
+    text-align: center;
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 28px;
+
+    line-height: 1.5;
+
+    color: #855d78;
+}
+
+.big-quote span {
+    display: block;
+
+    font-size: 34px;
+
+    color: #bd7798;
+
+    margin-bottom: 8px;
+}
+
+
+/* ================================
+   SECRET HEART
+================================ */
+
+.secret-wrapper {
+
+    text-align: center;
+
+    margin-top: 50px;
+
+    margin-bottom: 20px;
+}
+
+.secret-heart {
+
+    display: inline-flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-decoration: none;
+
+    color: #a14e76;
+
+    cursor: pointer;
+
+    transition: transform .25s ease;
+}
+
+.secret-heart:hover {
+    transform: scale(1.12);
+}
+
+.heart {
+
+    font-size: 42px;
+
+    line-height: 1;
+
+    animation: pulse 1.8s infinite;
+}
+
+.yp {
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 15px;
+
+    letter-spacing: 3px;
+
+    margin-top: 3px;
+}
+
+@keyframes pulse {
+
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+
+/* ================================
+   BUTTONS
+================================ */
+
+.buttons {
+
+    text-align: center;
+
+    margin-top: 40px;
+}
+
+.continue {
+
+    display: inline-block;
+
+    padding: 14px 30px;
+
+    background: #73516a;
+
+    color: white;
+
+    border-radius: 30px;
+
+    text-decoration: none;
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 19px;
+
+    box-shadow: 0 5px 0 #523b4d;
+
+    transition: .2s;
+}
+
+.continue:hover {
+
+    transform: translateY(3px);
+
+    box-shadow: 0 2px 0 #523b4d;
+}
+
+.back {
+
+    display: block;
+
+    margin-top: 22px;
+
+    text-decoration: none;
+
+    color: #987489;
+
+    font-family: "Patrick Hand", cursive;
+
+    font-size: 17px;
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 650px) {
+
+    .page {
+        padding: 40px 22px 50px;
+    }
+
+    .memory,
+    .memory:nth-child(2),
+    .memory:nth-child(3),
+    .memory:nth-child(4),
+    .memory:nth-child(5),
+    .memory:nth-child(6),
+    .memory:nth-child(7) {
+
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .intro {
+        font-size: 20px;
+    }
+
+    .memory-text {
+        font-size: 18px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- BACKGROUND DOODLES -->
+
+<div class="doodle doodle1">♡</div>
+
+<div class="doodle doodle2">✦</div>
+
+<div class="doodle doodle3">✿</div>
+
+<div class="doodle doodle4">✧</div>
+
+
+<div class="page">
+
+
+    <!-- HEADER -->
+
+    <div class="small-title">
+        a little page about us
+    </div>
+
+    <h1>
+        Just Us.
+    </h1>
+
+    <div class="subtitle">
+        all the little things that somehow became ours ♡
+    </div>
+
+    <div class="header-line"></div>
+
+
+    <!-- INTRO -->
+
+    <div class="intro">
+
+        There are so many little things that
+        became special simply because I got to
+        do them with you.
+
+        <br><br>
+
+        They're probably ordinary things to
+        everyone else...
+
+        <br>
+
+        but they're some of my favourite things
+        because they're <i>ours.</i>
+
+    </div>
+
+
+    <!-- MEMORIES -->
+
+    <div class="memories">
+
+
+        <div class="memory">
+
+            <div class="memory-title">
+                🚲 our random adventures
+            </div>
+
+            <div class="memory-text">
+
+                Going cycling, exploring random
+                routes and somehow ending up
+                somewhere we never planned to go.
+
+                <br><br>
+
+                We don't even need an actual plan.
+
+                Somehow, wherever we end up,
+                it becomes a memory.
+
+            </div>
+
+        </div>
+
+
+        <div class="doodle-between">
+            ✦ and then there is our food obsession ✦
+        </div>
+
+
+        <div class="memory">
+
+            <div class="memory-title">
+                🍴 eating 24/7
+            </div>
+
+            <div class="memory-text">
+
+                Eating from the same plate,
+                deciding what we want to eat,
+                changing our minds about what
+                we want to eat...
+
+                <br><br>
+
+                Basically, if we're together,
+                food is probably involved somehow. 😂
+
+            </div>
+
+        </div>
+
+
+        <div class="memory">
+
+            <div class="memory-title">
+                💬 our completely random conversations
+            </div>
+
+            <div class="memory-text">
+
+                We can start talking about one
+                completely normal thing...
+
+                <br><br>
+
+                and somehow end up discussing
+                the most random topic imaginable.
+
+                <br><br>
+
+                And honestly, I wouldn't have it
+                any other way.
+
+            </div>
+
+        </div>
+
+
+        <div class="doodle-between">
+            ♡ one look. that's literally enough. ♡
+        </div>
+
+
+        <div class="memory">
+
+            <div class="memory-title">
+                👀 we just understand
+            </div>
+
+            <div class="memory-text">
+
+                Understanding each other's next
+                sentence just by looking into
+                each other's eyes.
+
+                <br><br>
+
+                Completing each other's sentences.
+
+                <br><br>
+
+                Sometimes you don't even have
+                to say anything.
+
+                I already know.
+
+            </div>
+
+        </div>
+
+
+        <div class="memory">
+
+            <div class="memory-title">
+                🏠 holidays are NOT for staying home
+            </div>
+
+            <div class="memory-text">
+
+                Being inside the house on a holiday?
+
+                Absolutely not.
+
+                <br><br>
+
+                We have to go somewhere.
+
+                Anywhere.
+
+                <br><br>
+
+                Just roaming around the whole
+                Shampur like we have absolutely
+                nowhere else to be.
+
+            </div>
+
+        </div>
+
+
+        <div class="doodle-between">
+            ✿ judging everyone silently ✿
+        </div>
+
+
+        <div class="memory">
+
+            <div class="memory-title">
+                😂 the judging department
+            </div>
+
+            <div class="memory-text">
+
+                Seeing something.
+
+                Looking at each other.
+
+                One tiny expression.
+
+                <br><br>
+
+                And suddenly we both know
+                exactly what the other person
+                is thinking.
+
+                <br><br>
+
+                No explanation required.
+
+            </div>
+
+        </div>
+
+
+        <div class="memory">
+
+            <div class="memory-title">
+                🤝 and most importantly...
+            </div>
+
+            <div class="memory-text">
+
+                Going with each other no matter what.
+
+                <br><br>
+
+                Being there whenever the other
+                person needs it.
+
+                <br><br>
+
+                Through the random days,
+                the good days, the annoying days
+                and everything in between.
+
+                <br><br>
+
+                Just knowing that...
+
+                <br>
+
+                <strong>
+                    "I'm here."
+                </strong>
+
+                is enough.
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- BIG QUOTE -->
+
+    <div class="big-quote">
+
+        <span>♡</span>
+
+        Maybe that's what makes our friendship
+        so special.
+
+        <br>
+
+        Not the big things.
+
+        <br>
+
+        Just all these tiny little things
+        that became memories because
+        they happened with you.
+
+    </div>
+
+
+    <!-- SECRET HEART -->
+
+    <div class="secret-wrapper">
+
+        <a
+            href="#"
+            class="secret-heart"
+            onclick="findSecretHeart(event)"
+        >
+
+            <div class="heart">
+                ♥
+            </div>
+
+            <div class="yp">
+                YP
+            </div>
+
+        </a>
+
+    </div>
+
+
+    <!-- BUTTONS -->
+
+    <div class="buttons">
+
+        <a
+            href="gift.html"
+            class="continue"
+        >
+            Continue ♡
+        </a>
+
+        <a
+            href="index.html"
+            class="back"
+        >
+            ← back to the beginning
+        </a>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+/*
+=========================================
+SECRET HEART SYSTEM
+=========================================
+
+NORMAL PAGE:
+
+page2.html
+
+Clicking YP:
+→ "Hmm... not yet!"
+
+
+AFTER HUNT:
+
+hunt.html
+      ↓
+page2.html?hunt=unlocked
+      ↓
+click YP
+      ↓
+FINAL.html
+=========================================
+*/
+
+
+function findSecretHeart(event) {
+
+    event.preventDefault();
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+    const unlocked =
+        params.get("hunt");
+
+
+    if (unlocked === "unlocked") {
+
+        window.location.href = "FINAL.html";
+
+    }
+
+    else {
+
+        alert(
+            "Hmm... not yet 👀♡\n\n" +
+            "You'll know when it's time."
+        );
+
+    }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

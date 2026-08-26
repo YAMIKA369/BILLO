@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Letter For Yamika 💌</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(255,255,255,0.7) 0 4px, transparent 5px),
+        radial-gradient(circle at 90% 25%, rgba(255,255,255,0.6) 0 4px, transparent 5px),
+        linear-gradient(135deg, #f9d8e6, #eadcf8);
+
+    color: #5f394b;
+    font-family: Georgia, "Times New Roman", serif;
+
+    min-height: 100vh;
+}
+
+
+/* =========================
+   ENVELOPE SCREEN
+========================= */
+
+.envelope-screen {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 25px;
+
+    transition: opacity 0.8s ease;
+}
+
+
+.envelope-title {
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    color: #9b5a78;
+
+    margin-bottom: 15px;
+}
+
+
+.envelope-screen h1 {
+    font-size: clamp(38px, 8vw, 65px);
+
+    font-weight: normal;
+
+    color: #813d60;
+
+    margin: 0 0 35px;
+}
+
+
+.envelope {
+    width: 280px;
+    height: 190px;
+
+    position: relative;
+
+    cursor: pointer;
+
+    transition: transform 0.3s ease;
+}
+
+
+.envelope:hover {
+    transform: translateY(-8px) scale(1.03);
+}
+
+
+.envelope-body {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 150px;
+
+    background: #f8c5d9;
+
+    border-radius: 5px 5px 15px 15px;
+
+    box-shadow:
+        0 18px 30px rgba(100, 50, 80, 0.18);
+}
+
+
+.envelope-body::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    border-left: 140px solid #efb1ca;
+    border-top: 75px solid transparent;
+
+    border-radius: 0 0 0 10px;
+}
+
+
+.envelope-body::after {
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+
+    border-right: 140px solid #efb1ca;
+    border-top: 75px solid transparent;
+
+    border-radius: 0 0 10px 0;
+}
+
+
+.envelope-flap {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 90px solid #e9a8c3;
+
+    z-index: 3;
+
+    transform-origin: top;
+
+    transition: transform 0.9s ease;
+}
+
+
+.envelope-heart {
+    position: absolute;
+
+    z-index: 5;
+
+    top: 75px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 38px;
+
+    transition: opacity 0.4s ease;
+}
+
+
+.tap-text {
+    margin-top: 25px;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 14px;
+
+    color: #8f5a72;
+
+    animation: breathe 1.8s infinite ease-in-out;
+}
+
+
+@keyframes breathe {
+
+    0%, 100% {
+        opacity: 0.55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================
+   LETTER PAGE
+========================= */
+
+.letter-screen {
+    display: none;
+
+    padding: 45px 15px 70px;
+
+    animation: appear 1.2s ease;
+}
+
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+.paper {
+    width: min(900px, 94%);
+
+    margin: auto;
+
+    background:
+        linear-gradient(
+            rgba(255,255,255,0.96),
+            rgba(255,248,245,0.96)
+        );
+
+    padding: clamp(30px, 6vw, 70px);
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 20px 60px rgba(90, 45, 70, 0.18);
+
+    position: relative;
+
+    border: 1px solid rgba(150, 90, 110, 0.15);
+}
+
+
+/* little paper corners */
+
+.paper::before,
+.paper::after {
+
+    content: "♡";
+
+    position: absolute;
+
+    font-size: 24px;
+
+    color: #d58ca8;
+
+}
+
+
+.paper::before {
+
+    top: 20px;
+    left: 25px;
+
+}
+
+
+.paper::after {
+
+    bottom: 20px;
+    right: 25px;
+
+}
+
+
+/* =========================
+   LETTER HEADING
+========================= */
+
+.letter-heading {
+
+    text-align: center;
+
+    margin-bottom: 45px;
+}
+
+
+.letter-heading .tiny {
+
+    font-family: Arial, sans-serif;
+
+    text-transform: uppercase;
+
+    letter-spacing: 4px;
+
+    font-size: 11px;
+
+    color: #aa6682;
+
+}
+
+
+.letter-heading h2 {
+
+    font-size: clamp(42px, 8vw, 70px);
+
+    font-weight: normal;
+
+    color: #853f62;
+
+    margin: 12px 0;
+
+}
+
+
+.letter-heading .line {
+
+    width: 90px;
+
+    height: 2px;
+
+    background: #d9a0b8;
+
+    margin: 18px auto;
+
+}
+
+
+.letter-heading p {
+
+    font-family: Arial, sans-serif;
+
+    color: #9a687c;
+
+    font-size: 13px;
+
+}
+
+
+/* =========================
+   LETTER TEXT
+========================= */
+
+.letter-content {
+
+    font-size: 18px;
+
+    line-height: 1.9;
+
+    color: #593b48;
+
+}
+
+
+.letter-content p {
+
+    margin: 0 0 25px;
+
+}
+
+
+.first-letter::first-letter {
+
+    font-size: 60px;
+
+    float: left;
+
+    line-height: 0.8;
+
+    padding-right: 8px;
+
+    color: #a3446d;
+
+}
+
+
+/* =========================
+   PHOTOS
+========================= */
+
+.photo {
+
+    width: 245px;
+
+    background: white;
+
+    padding: 10px 10px 17px;
+
+    box-shadow:
+        0 10px 25px rgba(70, 40, 60, 0.18);
+
+    margin: 15px 28px 18px 0;
+
+}
+
+
+.photo img {
+
+    width: 100%;
+
+    height: auto;
+
+    display: block;
+
+}
+
+
+.photo-caption {
+
+    text-align: center;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 12px;
+
+    color: #815267;
+
+    margin-top: 10px;
+
+    letter-spacing: 0.5px;
+
+}
+
+
+/* LEFT PHOTO */
+
+.photo-left {
+
+    float: left;
+
+    transform: rotate(-2deg);
+
+}
+
+
+/* RIGHT PHOTO */
+
+.photo-right {
+
+    float: right;
+
+    margin-right: 0;
+
+    margin-left: 28px;
+
+    transform: rotate(2.5deg);
+
+}
+
+
+/* =========================
+   LITTLE QUOTE
+========================= */
+
+.quote {
+
+    clear: both;
+
+    text-align: center;
+
+    margin: 50px auto;
+
+    padding: 30px 20px;
+
+    border-top: 1px dashed #d5a0b5;
+
+    border-bottom: 1px dashed #d5a0b5;
+
+    color: #8b4867;
+
+    font-size: 25px;
+
+    line-height: 1.5;
+
+}
+
+
+/* =========================
+   ENDING
+========================= */
+
+.ending {
+
+    clear: both;
+
+    text-align: center;
+
+    margin-top: 50px;
+
+}
+
+
+.ending .big-heart {
+
+    font-size: 45px;
+
+}
+
+
+.ending h3 {
+
+    font-size: 30px;
+
+    color: #863e60;
+
+    font-weight: normal;
+
+}
+
+
+.signature {
+
+    font-family: cursive;
+
+    font-size: 25px;
+
+    color: #93466b;
+
+    margin-top: 20px;
+
+}
+
+
+/* CONTINUE */
+
+.continue-area {
+
+    text-align: center;
+
+    margin-top: 45px;
+
+}
+
+
+.continue-button {
+
+    display: inline-block;
+
+    padding: 15px 30px;
+
+    border-radius: 30px;
+
+    background: #964b70;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 15px;
+
+    box-shadow: 0 8px 20px rgba(100, 45, 75, 0.18);
+
+    transition: 0.25s;
+
+}
+
+
+.continue-button:hover {
+
+    transform: translateY(-3px);
+
+    background: #813d60;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 650px) {
+
+    .letter-content {
+
+        font-size: 16px;
+
+        line-height: 1.8;
+
+    }
+
+
+    .photo {
+
+        width: 42%;
+
+        margin-right: 18px;
+
+    }
+
+
+    .photo-right {
+
+        margin-left: 18px;
+
+    }
+
+}
+
+
+@media (max-width: 450px) {
+
+    .photo {
+
+        width: 46%;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     ENVELOPE
+===================================== -->
+
+<section class="envelope-screen" id="envelopeScreen">
+
+    <div class="envelope-title">
+        A little something for you ♡
+    </div>
+
+
+    <h1>
+        Open this letter 💌
+    </h1>
+
+
+    <div
+        class="envelope"
+        onclick="openLetter()"
+    >
+
+        <div class="envelope-body"></div>
+
+        <div class="envelope-flap" id="flap"></div>
+
+        <div class="envelope-heart" id="envelopeHeart">
+            ♡
+        </div>
+
+    </div>
+
+
+    <div class="tap-text">
+        Tap the envelope to open it
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     LETTER
+===================================== -->
+
+<section class="letter-screen" id="letterScreen">
+
+<div class="paper">
+
+
+    <div class="letter-heading">
+
+        <div class="tiny">
+            A letter from me to you
+        </div>
+
+
+        <h2>
+            Dear Yamika ♡
+        </h2>
+
+
+        <div class="line"></div>
+
+
+        <p>
+            written with way too many feelings
+        </p>
+
+    </div>
+
+
+
+    <div class="letter-content">
+
+
+        <!-- PHOTO 1 : CHILDHOOD -->
+
+        <div class="photo photo-left">
+
+            <img
+                src="letter-photos/letter1.jpeg"
+                alt="Yamika's childhood photo"
+            >
+
+            <div class="photo-caption">
+                Look at this tiny human. 🥹
+            </div>
+
+        </div>
+
+
+        <p class="first-letter">
+
+            Happiest birthday to you, Billo! 💗
+            I wish that this year brings an insane amount
+            of happiness into your life. And of course,
+            you will be the <strong>most happiest</strong>
+            because you have me. 😂
+
+        </p>
+
+
+        <p>
+
+            I just want you to know that you are one of the
+            most important people in my life, and honestly,
+            one of the prettiest things that has ever happened
+            to me. I genuinely cannot imagine my life without
+            you anymore.
+
+        </p>
+
+
+        <p>
+
+            And aapki jankari ke liye, main aapko itna bata doon—
+            <strong>this entire website is made by me.</strong>
+            Yes, by me. 😭 I made this for you because I wanted
+            to make you feel special.
+
+        </p>
+
+
+        <!-- PHOTO 2 : RISHIKESH -->
+
+        <div class="photo photo-right">
+
+            <img
+                src="letter-photos/letter2.jpeg"
+                alt="Our Rishikesh photo"
+            >
+
+            <div class="photo-caption">
+                One of our many little adventures. 🌊
+            </div>
+
+        </div>
+
+
+        <p>
+
+            You were the one who told me that you don't really
+            feel like celebrating your birthday this year, and
+            I absolutely refuse to let you waste your special
+            day when you have <strong>me.</strong>
+
+        </p>
+
+
+        <p>
+
+            I wanted to make your birthday special—
+            very, very special—and that's why I'm making
+            this little corner of the internet just for you.
+
+        </p>
+
+
+        <p>
+
+            I don't know whether I'll physically be there with
+            you on your birthday or not, but I want you to
+            remember one thing: this girl here might not always
+            show how special you are to her, but in real life,
+            you are one of the most important people in her world.
+
+        </p>
+
+
+        <p>
+
+            You are the person with whom I share almost everything
+            that's inside my head. Even those relationship fights
+            that I had decided, right at the beginning, that I
+            would <strong>never tell anyone about</strong>—
+            somehow, you know about those too. 😭
+
+        </p>
+
+
+        <p>
+
+            Exploring random routes? With you.<br>
+            Going somewhere for absolutely no reason? With you.<br>
+            Talking about completely random things? With you.<br>
+            Sharing food from the same plate? Obviously with you.<br>
+            Understanding what the other person is thinking just
+            by looking at them? Somehow, also us.
+
+        </p>
+
+
+        <!-- PHOTO 3 : HOLI -->
+
+        <div class="photo photo-left">
+
+            <img
+                src="letter-photos/letter3.jpeg"
+                alt="Our Holi photo"
+            >
+
+            <div class="photo-caption">
+                A little bit of colour, a lot of memories. 🎨
+            </div>
+
+        </div>
+
+
+        <p>
+
+            And that's exactly why I keep telling you that
+            <strong>you are so important to me.</strong>
+
+        </p>
+
+
+        <p>
+
+            I hope that today, you're genuinely happy.
+
+        </p>
+
+
+        <p>
+
+            I hope you're <strong>not crying on your birthday.</strong>
+            I hope you're <strong>not sitting somewhere feeling sad.</strong>
+
+        </p>
+
+
+        <p>
+
+            Because I don't want to see you sad—not today.
+
+        </p>
+
+
+        <p>
+
+            I don't know what your final opinion is about
+            celebrating your birthday or not celebrating it,
+            but if I'm not there today, I'll either be back by
+            the evening or tomorrow. And when I come back,
+            I will be standing right in front of you with
+            your gift.
+
+        </p>
+
+
+        <p>
+
+            And yes, I am absolutely going to capture your
+            reaction. 😂📸
+
+        </p>
+
+
+
+        <div class="quote">
+
+            “Some people become a part of your life so quietly
+            that one day you suddenly realise you can't imagine
+            your life without them.”
+
+            <br>
+
+            <span style="font-size:14px;">
+                And yeah... that's you. ♡
+            </span>
+
+        </div>
+
+
+
+        <p>
+
+            But more than anything else, I just want you to know
+            that <strong>I love you so much.</strong>
+
+        </p>
+
+
+        <p>
+
+            I love you because you're always there for me.
+            No matter how tired you are, how busy you are,
+            or even when you're not feeling your best—
+            if I need you, somehow, you're there.
+
+        </p>
+
+
+        <p>
+
+            And honestly?
+
+            <br><br>
+
+            <strong>That is one of the things I love about you
+            the most.</strong>
+
+        </p>
+
+
+        <p>
+
+            I hope everybody gets a friend like you at least
+            once in their life. But sometimes I genuinely
+            wonder if a friend this loyal even exists in this
+            generation anymore. 😭
+
+        </p>
+
+
+        <p>
+
+            I guess you're the only one left.
+
+        </p>
+
+
+        <p>
+
+            And maybe God sent <strong>you</strong> to me.
+
+        </p>
+
+
+        <p>
+
+            Or—wait.
+
+            <br><br>
+
+            <strong>God sent me to you?</strong>
+
+            <br>
+
+            No. No. That's not how it works. 😂
+
+            <br><br>
+
+            Okay, fine.
+
+            <br>
+
+            <strong>God sent you to me.</strong> ♡
+
+        </p>
+
+
+        <p>
+
+            I just hope this day of yours is filled with happiness,
+            excitement, laughter, and all the things you deserve.
+
+        </p>
+
+
+        <p>
+
+            And if it isn't...
+
+            <br><br>
+
+            <strong>Then wait for me to come.</strong>
+
+        </p>
+
+
+        <p>
+
+            You know your gift is waiting. 🎁
+
+            <br><br>
+
+            And I know you're going to be happy when you see it.
+
+        </p>
+
+
+        <p>
+
+            I love you so, so much.
+
+        </p>
+
+
+        <p>
+
+            <strong>Happy birthday once again, Billo. 💗</strong>
+
+        </p>
+
+
+
+        <div class="ending">
+
+            <div class="big-heart">
+                ♡
+            </div>
+
+
+            <h3>
+                Always your person.
+            </h3>
+
+
+            <div class="signature">
+                — from the person who is apparently
+                impossible to get rid of ♡
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- CONTINUE -->
+
+    <div class="continue-area">
+
+        <a
+            href="hunt.html"
+            class="continue-button"
+        >
+            Continue → ♡
+        </a>
+
+    </div>
+
+
+</div>
+
+</section>
+
+
+
+<script>
+
+
+function openLetter() {
+
+    const flap =
+        document.getElementById("flap");
+
+    const heart =
+        document.getElementById("envelopeHeart");
+
+    const envelopeScreen =
+        document.getElementById("envelopeScreen");
+
+    const letterScreen =
+        document.getElementById("letterScreen");
+
+
+    flap.style.transform =
+        "rotateX(180deg)";
+
+
+    heart.style.opacity =
+        "0";
+
+
+    setTimeout(function() {
+
+        envelopeScreen.style.opacity =
+            "0";
+
+    }, 500);
+
+
+    setTimeout(function() {
+
+        envelopeScreen.style.display =
+            "none";
+
+        letterScreen.style.display =
+            "block";
+
+        window.scrollTo(0, 0);
+
+    }, 1100);
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

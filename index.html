@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Something Special 💗</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Trebuchet MS", sans-serif;
+        background: linear-gradient(135deg, #ffd6e7, #e8d7ff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        color: #64204d;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 500px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.65);
+        padding: 40px 25px;
+        border-radius: 30px;
+        box-shadow: 0 10px 35px rgba(120, 60, 100, 0.2);
+        backdrop-filter: blur(8px);
+    }
+
+    .heart {
+        font-size: 65px;
+        animation: heartbeat 1.5s infinite;
+    }
+
+    h1 {
+        font-family: Georgia, serif;
+        font-size: 36px;
+        margin: 10px 0;
+        color: #a3296d;
+    }
+
+    p {
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    input {
+        width: 85%;
+        padding: 15px;
+        border: 2px solid #d98ab6;
+        border-radius: 15px;
+        outline: none;
+        text-align: center;
+        font-size: 20px;
+        letter-spacing: 6px;
+        margin-top: 15px;
+        background: white;
+    }
+
+    button {
+        margin-top: 18px;
+        padding: 13px 28px;
+        border: none;
+        border-radius: 20px;
+        background: #c85b96;
+        color: white;
+        font-size: 17px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        background: #aa407c;
+    }
+
+    #attempts {
+        margin-top: 15px;
+        font-size: 14px;
+        color: #8b456d;
+    }
+
+    .popup {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(60, 20, 50, 0.65);
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+    }
+
+    .popup-box {
+        width: 85%;
+        max-width: 450px;
+        background: #fff0f7;
+        padding: 40px 25px;
+        border-radius: 30px;
+        text-align: center;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        animation: pop 0.4s ease;
+    }
+
+    .popup-box h2 {
+        font-family: Georgia, serif;
+        font-size: 38px;
+        color: #b52d76;
+        margin-bottom: 10px;
+    }
+
+    .popup-box p {
+        font-size: 18px;
+    }
+
+    .continue-btn {
+        background: #9c5dcc;
+    }
+
+    @keyframes heartbeat {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.12);
+        }
+    }
+
+    @keyframes pop {
+        from {
+            transform: scale(0.5);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heart">💗</div>
+
+    <h1>Enter the Secret Passcode</h1>
+
+    <p>
+        Hmm... someone's birthday surprise is hiding here 👀
+        <br>
+        You have <b>3 chances</b>.
+    </p>
+
+    <input
+        type="password"
+        id="passcode"
+        maxlength="4"
+        placeholder="••••"
+    >
+
+    <br>
+
+    <button onclick="checkPasscode()">Unlock 🔐</button>
+
+    <div id="attempts">
+        Attempts remaining: 3
+    </div>
+
+</div>
+
+
+<!-- SURPRISE POPUP -->
+
+<div class="popup" id="surprisePopup">
+
+    <div class="popup-box">
+
+        <div style="font-size:65px;">🎉💗🎂</div>
+
+        <h2>HAPPY BIRTHDAY, BILLO!</h2>
+
+        <p>
+            You actually figured it out! 😭💗
+            <br><br>
+            I have something very special waiting for you...
+        </p>
+
+        <button class="continue-btn" onclick="continueToNextPage()">
+            Tap to continue ✨
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const correctPasscode = "2927";
+
+    let attempts = 3;
+
+    function checkPasscode() {
+
+        const enteredCode =
+            document.getElementById("passcode").value;
+
+        if (enteredCode === correctPasscode) {
+
+            document.getElementById("surprisePopup").style.display = "flex";
+
+        } else {
+
+            attempts--;
+
+            document.getElementById("attempts").innerText =
+                "Attempts remaining: " + attempts;
+
+            document.getElementById("passcode").value = "";
+
+            if (attempts <= 0) {
+
+                document.getElementById("attempts").innerText =
+                    "Nope! 😭 Try again.";
+
+                setTimeout(function() {
+
+                    attempts = 3;
+
+                    document.getElementById("attempts").innerText =
+                        "Attempts remaining: 3";
+
+                }, 1200);
+
+            }
+
+        }
+
+    }
+
+function continueToNextPage() {
+    window.location.href = "page2.html";
+}
+</script>
+
+</body>
+</html>

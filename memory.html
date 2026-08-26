@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Billo's Little Memory Dump 💗</title>
+
+    <style>
+
+        /* =====================================================
+           BASIC PAGE
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            font-family: "Trebuchet MS", Arial, sans-serif;
+
+            background:
+                radial-gradient(circle at 10% 15%, rgba(255,255,255,0.7) 0 4px, transparent 5px),
+                radial-gradient(circle at 85% 25%, rgba(255,255,255,0.6) 0 3px, transparent 4px),
+                linear-gradient(135deg, #ffd9e8, #f4d9ff, #ffe1ed);
+
+            background-size: 130px 130px, 170px 170px, 100% 100%;
+
+            color: #683c59;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =====================================================
+           MAIN CONTAINER
+        ===================================================== */
+
+        .memory-page {
+            width: 100%;
+            max-width: 1100px;
+
+            margin: auto;
+
+            padding: 60px 25px 100px;
+
+            position: relative;
+        }
+
+
+        /* =====================================================
+           HEADING
+        ===================================================== */
+
+        .heading {
+            text-align: center;
+
+            margin-bottom: 55px;
+        }
+
+        .small-heading {
+            font-size: 13px;
+
+            letter-spacing: 4px;
+
+            color: #a55c84;
+
+            font-weight: bold;
+
+            margin-bottom: 12px;
+        }
+
+        .heading h1 {
+            margin: 0;
+
+            font-family: Georgia, serif;
+
+            font-size: clamp(40px, 7vw, 75px);
+
+            font-weight: normal;
+
+            color: #914f78;
+        }
+
+        .heading p {
+            margin-top: 18px;
+
+            font-size: 17px;
+
+            line-height: 1.6;
+
+            color: #79536c;
+        }
+
+
+        /* =====================================================
+           POLAROID GRID
+        ===================================================== */
+
+        .photo-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 60px 40px;
+
+            align-items: start;
+        }
+
+
+        /* =====================================================
+           EACH MEMORY
+        ===================================================== */
+
+        .memory {
+            text-align: center;
+
+            position: relative;
+        }
+
+
+        /* Different rotations make the photos look handmade */
+
+        .memory:nth-child(1) {
+            transform: rotate(-2deg);
+        }
+
+        .memory:nth-child(2) {
+            transform: rotate(2deg);
+        }
+
+        .memory:nth-child(3) {
+            transform: rotate(-1deg);
+        }
+
+        .memory:nth-child(4) {
+            transform: rotate(2deg);
+        }
+
+        .memory:nth-child(5) {
+            transform: rotate(-2deg);
+        }
+
+        .memory:nth-child(6) {
+            transform: rotate(1deg);
+        }
+
+
+        /* =====================================================
+           POLAROID
+        ===================================================== */
+
+        .polaroid {
+            width: 100%;
+
+            max-width: 280px;
+
+            aspect-ratio: 0.78;
+
+            margin: auto;
+
+            border: none;
+
+            padding: 13px 13px 55px;
+
+            background: white;
+
+            box-shadow:
+                0 15px 30px rgba(100, 50, 90, 0.20);
+
+            cursor: pointer;
+
+            position: relative;
+
+            perspective: 1000px;
+
+            transition:
+                transform 0.8s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .polaroid:hover {
+            box-shadow:
+                0 20px 40px rgba(100, 50, 90, 0.28);
+        }
+
+
+        /* =====================================================
+           FRONT AND BACK OF POLAROID
+        ===================================================== */
+
+        .polaroid-inner {
+            width: 100%;
+            height: 100%;
+
+            position: relative;
+
+            transition:
+                transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+
+            transform-style: preserve-3d;
+        }
+
+        .polaroid.revealed .polaroid-inner {
+            transform: rotateY(180deg);
+        }
+
+
+        .front,
+        .back {
+            position: absolute;
+
+            width: 100%;
+            height: 100%;
+
+            top: 0;
+            left: 0;
+
+            backface-visibility: hidden;
+
+            -webkit-backface-visibility: hidden;
+        }
+
+
+        /* =====================================================
+           FRONT
+        ===================================================== */
+
+        .front {
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 12px;
+
+            background: #fff1f7;
+
+            border: 2px dashed #e7a9c7;
+
+            color: #995778;
+        }
+
+        .camera {
+            font-size: 48px;
+        }
+
+        .front strong {
+            font-size: 18px;
+        }
+
+        .front small {
+            font-size: 13px;
+
+            opacity: 0.7;
+        }
+
+
+        /* =====================================================
+           BACK / PHOTO
+        ===================================================== */
+
+        .back {
+            transform: rotateY(180deg);
+
+            background: white;
+
+            overflow: hidden;
+        }
+
+        .back img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+
+        /* =====================================================
+           MEMORY CAPTION
+        ===================================================== */
+
+        .memory-note {
+            margin-top: 20px;
+
+            font-family: Georgia, serif;
+
+            font-size: 20px;
+
+            line-height: 1.5;
+
+            color: #884b70;
+        }
+
+        .memory-note span {
+            display: block;
+
+            margin-top: 5px;
+
+            font-family: "Trebuchet MS", Arial, sans-serif;
+
+            font-size: 13px;
+
+            color: #79536c;
+        }
+
+
+        /* =====================================================
+           LITTLE DECORATIONS
+        ===================================================== */
+
+        .decoration {
+            position: absolute;
+
+            pointer-events: none;
+
+            color: rgba(150, 80, 130, 0.45);
+
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .decoration.one {
+            top: 120px;
+            left: 5%;
+
+            font-size: 30px;
+        }
+
+        .decoration.two {
+            top: 450px;
+            right: 4%;
+
+            font-size: 25px;
+
+            animation-delay: 1s;
+        }
+
+        .decoration.three {
+            bottom: 180px;
+            left: 8%;
+
+            font-size: 30px;
+
+            animation-delay: 2s;
+        }
+
+        .decoration.four {
+            bottom: 90px;
+            right: 10%;
+
+            font-size: 25px;
+
+            animation-delay: 0.5s;
+        }
+
+
+        @keyframes float {
+
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(8deg);
+            }
+
+        }
+
+
+        /* =====================================================
+           BOTTOM MESSAGE
+        ===================================================== */
+
+        .bottom-message {
+            text-align: center;
+
+            margin-top: 80px;
+
+            font-family: Georgia, serif;
+
+            font-size: 22px;
+
+            color: #914f78;
+        }
+
+
+        /* =====================================================
+           HIDDEN Y + P HEART
+           
+           This is deliberately subtle.
+           We'll connect it to the final challenge later.
+        ===================================================== */
+
+        #hidden-heart {
+            position: absolute;
+
+            left: 17%;
+
+            bottom: 155px;
+
+            width: 28px;
+            height: 28px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 8px;
+
+            color: rgba(255, 255, 255, 0.05);
+
+            background: rgba(180, 100, 150, 0.04);
+
+            border-radius: 50%;
+
+            cursor: pointer;
+
+            user-select: none;
+        }
+
+        #hidden-heart:hover {
+            color: rgba(140, 70, 120, 0.45);
+
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 800px) {
+
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+
+                gap: 50px 25px;
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            .memory-page {
+                padding:
+                    45px 15px 80px;
+            }
+
+            .photo-grid {
+                grid-template-columns: 1fr;
+
+                gap: 55px;
+            }
+
+            .polaroid {
+                max-width: 310px;
+            }
+
+            .heading h1 {
+                font-size: 45px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <main class="memory-page">
+
+
+        <!-- =================================================
+             DECORATIONS
+        ================================================== -->
+
+        <div class="decoration one">✦</div>
+
+        <div class="decoration two">♡</div>
+
+        <div class="decoration three">✧</div>
+
+        <div class="decoration four">✦</div>
+
+
+        <!-- =================================================
+             HEADING
+        ================================================== -->
+
+        <section class="heading">
+
+            <div class="small-heading">
+                A LITTLE SOMETHING FOR YOU
+            </div>
+
+            <h1>
+                Our Little Memory Dump 💗
+            </h1>
+
+            <p>
+                Six tiny pieces of us.<br>
+                Tap a Polaroid to reveal the memory. 📸
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SIX POLAROIDS
+        ================================================== -->
+
+        <section class="photo-grid">
+
+
+            <!-- MEMORY 1 -->
+
+            <div class="memory">
+
+                <button class="polaroid">
+
+                    <div class="polaroid-inner">
+
+                        <div class="front">
+
+                            <div class="camera">
+                                📷
+                            </div>
+
+                            <strong>
+                                Tap to reveal
+                            </strong>
+
+                            <small>
+                                Memory #1
+                            </small>
+
+                        </div>
+
+
+                        <div class="back">
+
+                            <img
+                                src="photos\yamika\photo1.jpeg"
+                                alt="Memory number 1"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </button>
+
+
+                <div class="memory-note">
+
+                    Memory #1 of us 💗
+
+                    <span>
+                        Look at us in this photo 😭
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MEMORY 2 -->
+
+            <div class="memory">
+
+                <button class="polaroid">
+
+                    <div class="polaroid-inner">
+
+                        <div class="front">
+
+                            <div class="camera">
+                                📷
+                            </div>
+
+                            <strong>
+                                Tap to reveal
+                            </strong>
+
+                            <small>
+                                Memory #2
+                            </small>
+
+                        </div>
+
+
+                        <div class="back">
+
+                            <img
+                                src="photos\yamika\photo2.jpeg"
+                                alt="Memory number 2"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </button>
+
+
+                <div class="memory-note">
+
+                    Memory #2 of us 🌸
+
+                    <span>
+                        Okayyy, this one is actually iconic.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MEMORY 3 -->
+
+            <div class="memory">
+
+                <button class="polaroid">
+
+                    <div class="polaroid-inner">
+
+                        <div class="front">
+
+                            <div class="camera">
+                                📷
+                            </div>
+
+                            <strong>
+                                Tap to reveal
+                            </strong>
+
+                            <small>
+                                Memory #3
+                            </small>
+
+                        </div>
+
+
+                        <div class="back">
+
+                            <img
+                                src="photos\yamika\photo3.jpeg"
+                                alt="Memory number 3"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </button>
+
+
+                <div class="memory-note">
+
+                    Memory #3 of us 🫶
+
+                    <span>
+                        We really thought we were being normal.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MEMORY 4 -->
+
+            <div class="memory">
+
+                <button class="polaroid">
+
+                    <div class="polaroid-inner">
+
+                        <div class="front">
+
+                            <div class="camera">
+                                📷
+                            </div>
+
+                            <strong>
+                                Tap to reveal
+                            </strong>
+
+                            <small>
+                                Memory #4
+                            </small>
+
+                        </div>
+
+
+                        <div class="back">
+
+                            <img
+                                src="photos\yamika\photo4.jpeg"
+                                alt="Memory number 4"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </button>
+
+
+                <div class="memory-note">
+
+                    Memory #4 of us 😂
+
+                    <span>
+                        PLEASE LOOK AT THIS FILTER.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MEMORY 5 -->
+
+            <div class="memory">
+
+                <button class="polaroid">
+
+                    <div class="polaroid-inner">
+
+                        <div class="front">
+
+                            <div class="camera">
+                                📷
+                            </div>
+
+                            <strong>
+                                Tap to reveal
+                            </strong>
+
+                            <small>
+                                Memory #5
+                            </small>
+
+                        </div>
+
+
+                        <div class="back">
+
+                            <img
+                                src="photos\yamika\photo5.jpeg"
+                                alt="Memory number 5"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </button>
+
+
+                <div class="memory-note">
+
+                    Memory #5 of us 💋
+
+                    <span>
+                        No explanation. Just... this.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MEMORY 6 -->
+
+            <div class="memory">
+
+                <button class="polaroid">
+
+                    <div class="polaroid-inner">
+
+                        <div class="front">
+
+                            <div class="camera">
+                                📷
+                            </div>
+
+                            <strong>
+                                Tap to reveal
+                            </strong>
+
+                            <small>
+                                Memory #6
+                            </small>
+
+                        </div>
+
+
+                        <div class="back">
+
+                            <img
+                                src="photos\yamika\photo6.jpeg"
+                                alt="Memory number 6"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </button>
+
+
+                <div class="memory-note">
+
+                    Memory #6 of us 🌷
+
+                    <span>
+                        One of my favourite little moments.
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             BOTTOM
+        ================================================== -->
+
+        <div class="bottom-message">
+
+            There are still more memories waiting... ✨
+
+        </div>
+
+
+
+        <!-- =================================================
+             HIDDEN Y + P HEART
+        ================================================== -->
+
+        <div id="hidden-heart">
+            Y♡P
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        /* ---------------------------------------------
+           POLAROID REVEAL
+        --------------------------------------------- */
+
+        const polaroids =
+            document.querySelectorAll(".polaroid");
+
+
+        polaroids.forEach(function(polaroid) {
+
+            polaroid.addEventListener("click", function() {
+
+                polaroid.classList.toggle("revealed");
+
+            });
+
+        });
+
+
+
+        /* ---------------------------------------------
+           HIDDEN HEART
+
+           For now it only gives a small message.
+           Later, when we build the complete website,
+           we'll connect this to the final challenge.
+        --------------------------------------------- */
+
+        const hiddenHeart =
+            document.getElementById("hidden-heart");
+
+
+        hiddenHeart.addEventListener("click", function() {
+
+            alert("👀 You found something... but is this what you're looking for? 💗");
+
+        });
+
+    </script>
+
+<div style="text-align:center; margin:40px 0 30px;">
+    <a href="trivia.html"
+       style="
+       display:inline-block;
+       padding:15px 30px;
+       border-radius:30px;
+       background:#9b4f76;
+       color:white;
+       text-decoration:none;
+       font-family:Arial, sans-serif;
+       font-size:16px;
+       box-shadow:0 8px 20px rgba(120,50,90,0.18);
+       ">
+        Continue to the Trivia → 🧠
+    </a>
+</div>
+
+</body>
+</html>

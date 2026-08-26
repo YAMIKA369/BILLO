@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>How Well Do You Know Us? 💗</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: "Trebuchet MS", Arial, sans-serif;
+
+    background:
+        radial-gradient(circle at 15% 15%, rgba(255,255,255,0.7) 0 5px, transparent 6px),
+        radial-gradient(circle at 85% 25%, rgba(255,255,255,0.6) 0 4px, transparent 5px),
+        linear-gradient(135deg, #ffd8e8, #e6d5ff);
+
+    color: #713653;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+
+    overflow-x: hidden;
+}
+
+
+/* MAIN CARD */
+
+.quiz-card {
+
+    width: 100%;
+    max-width: 650px;
+
+    background: rgba(255, 248, 252, 0.92);
+
+    border-radius: 30px;
+
+    padding: 35px 30px;
+
+    box-shadow:
+        0 20px 50px rgba(100, 50, 90, 0.18);
+
+    text-align: center;
+
+    position: relative;
+}
+
+
+/* TOP */
+
+.small-title {
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+
+    color: #a65a7c;
+}
+
+
+h1 {
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(34px, 7vw, 52px);
+
+    color: #8c3f63;
+
+    margin: 10px 0;
+
+    font-weight: normal;
+}
+
+
+.subtitle {
+
+    font-size: 15px;
+
+    color: #8d6075;
+
+    line-height: 1.6;
+
+    margin-bottom: 25px;
+}
+
+
+/* PROGRESS */
+
+.progress {
+
+    font-size: 13px;
+
+    color: #a35a7b;
+
+    margin-bottom: 20px;
+}
+
+
+/* QUESTION */
+
+.question {
+
+    font-family: Georgia, serif;
+
+    font-size: 25px;
+
+    line-height: 1.4;
+
+    color: #713653;
+
+    margin-bottom: 25px;
+}
+
+
+/* OPTIONS */
+
+.options {
+
+    display: grid;
+
+    gap: 13px;
+}
+
+
+.option {
+
+    border: 2px solid #e4aec7;
+
+    background: #fff8fb;
+
+    border-radius: 17px;
+
+    padding: 15px;
+
+    font-size: 15px;
+
+    color: #713653;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+}
+
+
+.option:hover {
+
+    transform: translateY(-3px);
+
+    background: #ffeaf3;
+
+    border-color: #bd7093;
+}
+
+
+/* WRONG SCREEN */
+
+.wrong-screen {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: #b52d48;
+
+    color: white;
+
+    z-index: 100;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 25px;
+}
+
+
+.wrong-box {
+
+    max-width: 500px;
+
+    animation: shake 0.4s;
+}
+
+
+.angry {
+
+    font-size: 90px;
+}
+
+
+.wrong-box h2 {
+
+    font-size: 35px;
+
+    margin: 10px 0;
+}
+
+
+.wrong-box p {
+
+    font-size: 18px;
+
+    line-height: 1.6;
+}
+
+
+.restart-button {
+
+    margin-top: 20px;
+
+    border: none;
+
+    padding: 14px 28px;
+
+    border-radius: 20px;
+
+    background: white;
+
+    color: #a52843;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+
+/* SUCCESS SCREEN */
+
+.success-screen {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(80, 30, 70, 0.75);
+
+    z-index: 90;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 25px;
+}
+
+
+.success-box {
+
+    background: #fff1f7;
+
+    border-radius: 30px;
+
+    padding: 40px 25px;
+
+    max-width: 500px;
+
+    text-align: center;
+
+    animation: pop 0.4s ease;
+}
+
+
+.success-box .emoji {
+
+    font-size: 70px;
+}
+
+
+.success-box h2 {
+
+    font-family: Georgia, serif;
+
+    font-size: 38px;
+
+    color: #a33169;
+}
+
+
+.success-box p {
+
+    font-size: 17px;
+
+    line-height: 1.6;
+}
+
+
+.continue-button {
+
+    border: none;
+
+    background: #9b4f76;
+
+    color: white;
+
+    padding: 14px 28px;
+
+    border-radius: 20px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes shake {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-12px);
+    }
+
+    50% {
+        transform: translateX(12px);
+    }
+
+    75% {
+        transform: translateX(-8px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+}
+
+
+@keyframes pop {
+
+    from {
+
+        transform: scale(0.6);
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        transform: scale(1);
+
+        opacity: 1;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="quiz-card">
+
+    <div class="small-title">
+        Friendship Examination™
+    </div>
+
+
+    <h1>
+        How Well Do You Know Us? 💗
+    </h1>
+
+
+    <div class="subtitle">
+
+        Ten questions.
+
+        <br>
+
+        One chance to get them ALL right.
+
+        <br>
+
+        No pressure. 😌
+
+    </div>
+
+
+    <div class="progress" id="progress">
+        Question 1 of 10
+    </div>
+
+
+    <div class="question" id="question">
+    </div>
+
+
+    <div class="options" id="options">
+    </div>
+
+</div>
+
+
+
+<!-- WRONG SCREEN -->
+
+<div class="wrong-screen" id="wrongScreen">
+
+    <div class="wrong-box">
+
+        <div class="angry">
+            😡
+        </div>
+
+
+        <h2>
+            YOU IDIOT 😭
+        </h2>
+
+
+        <p>
+
+            HOW DID YOU GET THAT WRONG?!
+
+            <br><br>
+
+            You have to start over now.
+
+            <br>
+
+            Yes. The ENTIRE quiz.
+
+        </p>
+
+
+        <button
+            class="restart-button"
+            onclick="restartQuiz()"
+        >
+
+            Start Again 😭
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- SUCCESS SCREEN -->
+
+<div class="success-screen" id="successScreen">
+
+    <div class="success-box">
+
+        <div class="emoji">
+            🎉💗🏆
+        </div>
+
+
+        <h2>
+            YOU DID IT!!
+        </h2>
+
+
+        <p>
+
+            Okayyy...
+
+            <br><br>
+
+            Maybe you actually ARE
+            my best friend. 😂💗
+
+            <br><br>
+
+            You got all ten correct!
+
+        </p>
+
+
+        <button
+            class="continue-button"
+            onclick="goToLetter()"
+        >
+
+            Continue → 💌
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+const questions = [
+
+    {
+        question: "What is one thing we could probably do 24/7?",
+        options: [
+            "Sleep",
+            "Study",
+            "Eat",
+            "Exercise"
+        ],
+        answer: "C"
+    },
+
+
+    {
+        question: "What do we understand without even saying anything?",
+        options: [
+            "Homework",
+            "Each other's thoughts",
+            "Cooking",
+            "Math"
+        ],
+        answer: "B"
+    },
+
+
+    {
+        question: "What can happen when we look at each other?",
+        options: [
+            "An entire conversation",
+            "We fall asleep",
+            "We start studying",
+            "Nothing"
+        ],
+        answer: "A"
+    },
+
+
+    {
+        question: "What do we love doing when we get the chance?",
+        options: [
+            "Staying inside all day",
+            "Cleaning",
+            "Watching the news",
+            "Roaming around"
+        ],
+        answer: "D"
+    },
+
+
+    {
+        question: "What do we sometimes share instead of having separate ones?",
+        options: [
+            "Books",
+            "Bags",
+            "A plate",
+            "Shoes"
+        ],
+        answer: "C"
+    },
+
+
+    {
+        question: "What do we somehow end up doing when one of us goes somewhere?",
+        options: [
+            "Going home",
+            "Going together",
+            "Studying",
+            "Sleeping"
+        ],
+        answer: "B"
+    },
+
+
+    {
+        question: "Where do we love roaming around on holidays?",
+        options: [
+            "The library",
+            "The classroom",
+            "Shampur",
+            "The airport"
+        ],
+        answer: "C"
+    },
+
+
+    {
+        question: "What is one of our completely unnecessary but very entertaining hobbies?",
+        options: [
+            "Gardening",
+            "Judging everyone",
+            "Running",
+            "Painting walls"
+        ],
+        answer: "B"
+    },
+
+
+    {
+        question: "What happens when one of us needs the other?",
+        options: [
+            "We disappear",
+            "We ignore it",
+            "We show up",
+            "We go to sleep"
+        ],
+        answer: "C"
+    },
+
+
+    {
+        question: "What is basically our friendship superpower?",
+        options: [
+            "Reading books",
+            "Cooking",
+            "Knowing what the other person is thinking",
+            "Memorising formulas"
+        ],
+        answer: "C"
+    }
+
+];
+
+
+let currentQuestion = 0;
+
+
+
+function showQuestion() {
+
+    const q = questions[currentQuestion];
+
+
+    document.getElementById("progress").innerText =
+        "Question " +
+        (currentQuestion + 1) +
+        " of " +
+        questions.length;
+
+
+    document.getElementById("question").innerText =
+        q.question;
+
+
+    const optionsContainer =
+        document.getElementById("options");
+
+
+    optionsContainer.innerHTML = "";
+
+
+    q.options.forEach(function(option, index) {
+
+        const button = document.createElement("button");
+
+
+        button.className = "option";
+
+
+        const letter =
+            String.fromCharCode(65 + index);
+
+
+        button.innerText =
+            letter + ". " + option;
+
+
+        button.onclick = function() {
+
+            checkAnswer(letter);
+
+        };
+
+
+        optionsContainer.appendChild(button);
+
+    });
+
+}
+
+
+
+function checkAnswer(selectedAnswer) {
+
+    const correctAnswer =
+        questions[currentQuestion].answer;
+
+
+    if (selectedAnswer !== correctAnswer) {
+
+        document.getElementById("wrongScreen")
+            .style.display = "flex";
+
+        return;
+
+    }
+
+
+    currentQuestion++;
+
+
+    if (currentQuestion >= questions.length) {
+
+        document.getElementById("successScreen")
+            .style.display = "flex";
+
+    } else {
+
+        showQuestion();
+
+    }
+
+}
+
+
+
+function restartQuiz() {
+
+    currentQuestion = 0;
+
+
+    document.getElementById("wrongScreen")
+        .style.display = "none";
+
+
+    showQuestion();
+
+}
+
+
+
+function goToLetter() {
+
+    window.location.href = "letter.html";
+
+}
+
+
+
+showQuestion();
+
+</script>
+
+
+</body>
+
+</html>
